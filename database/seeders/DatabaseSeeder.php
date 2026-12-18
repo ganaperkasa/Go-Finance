@@ -5,6 +5,9 @@ namespace Database\Seeders;
 use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use App\Models\Category;
+use App\Models\Setting;
+
 
 class DatabaseSeeder extends Seeder
 {
@@ -15,11 +18,16 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
+        User::updateOrCreate(
+            ['email' => env('GOFINANCE_EMAIL', 'ganaperkasa77@hmail.com')],
+            ['name' => 'Pengemudi', 'password' => env('GOFINANCE_PASSWORD', 'password')]
+        );
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);
+        foreach (['BBM', 'Makan', 'Parkir', 'Servis/Perawatan', 'Lainnya'] as $name) {
+            Category::firstOrCreate(['type' => 'EXPENSE', 'name' => $name]);
+        }
+
+        Setting::put('app_name', 'GoFinance');
+        Setting::put('reduce_motion', '0');
     }
 }
